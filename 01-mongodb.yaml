@@ -4,22 +4,24 @@
   tasks:
     - name: copy mongodb repo file
       copy:
-        src: mongod.repo
+        src: mongo.repo
         dest: /etc/yum.repos.d/mongodb.repo
 
     - name: install mongodb server
-      package:
-        name: mongodb-org
-        state: present
+      debug:
+        msg: "Installing mongodb server"
+    #   package:
+    #     name: mongodb-org
+    #     state: present
 
-    - name: start and enable mongodb service
-      service:
-        name: mongod
-        state: started
-        enabled: yes
+    # - name: start and enable mongodb service
+    #   service:
+    #     name: mongod
+    #     state: started
+    #     enabled: yes
 
-    - name: Allow remote connections
-      replace:
-        path: /etc/mongod.conf
-        regexp: '127.0.0.1'
-        replace: '0.0.0.0'
+    # - name: Allow remote connections
+    #   replace:
+    #     path: /etc/mongod.conf
+    #     regexp: '127.0.0.1'
+    #     replace: '0.0.0.0'
