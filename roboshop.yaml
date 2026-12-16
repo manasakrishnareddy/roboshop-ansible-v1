@@ -22,5 +22,4 @@
 
     - name: print ec2 output
       debug:
-        msg: |
-         - "ec2 output: {{ ec2_output }}"
+        msg: "ec2 output: {{ ec2_output }}"
