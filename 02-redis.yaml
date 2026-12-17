@@ -1,6 +1,9 @@
 - name: configure redis server
   hosts: redis
   become: yes
+  vars:
+    ansible_user: ec2-user
+    ansible_password: DevOps321
   tasks:
     - name: enable redis 7
       command: dnf module enable redis:7 -y
@@ -10,20 +13,20 @@
         name: redis
         state: present
       
-    # - name: Allow remote connections
-    #   replace:
-    #     path: /etc/redis/redis.conf
-    #     regexp: '127.0.0.1'
-    #     replace: '0.0.0.0' 
+    - name: Allow remote connections
+      replace:
+        path: /etc/redis/redis.conf
+        regexp: '127.0.0.1'
+        replace: '0.0.0.0' 
     
-    # - name: diable protected mode
-    #   lineinfile:
-    #     path: /etc/redis/redis.conf
-    #     regexp: '^#?protected-mode yes'
-    #     line: 'protected-mode no'
+    - name: diable protected mode
+      lineinfile:
+        path: /etc/redis/redis.conf
+        regexp: '^#?protected-mode yes'
+        line: 'protected-mode no'
     
-    # - name: start and enable redis service
-    #   service:  
-    #     name: redis     
-    #     state: restarted  
-    #     enabled: yes
+    - name: start and enable redis service
+      service:  
+        name: redis     
+        state: restarted  
+        enabled: yes
