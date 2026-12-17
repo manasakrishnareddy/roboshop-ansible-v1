@@ -7,22 +7,18 @@
         src: mongo.repo
         dest: /etc/yum.repos.d/mongodb.repo
 
-    - name: test inventory message
+    - name: install mongodb server
       debug:
-        msg: "Manasa krishna"
+        msg: "Installing mongodb server"
+      package:
+        name: mongodb-org
+        state: present
 
-    # - name: install mongodb server
-    #   debug:
-    #     msg: "Installing mongodb server"
-    #   package:
-    #     name: mongodb-org
-    #     state: present
-
-    # - name: start and enable mongodb service
-    #   service:
-    #     name: mongod
-    #     state: started
-    #     enabled: yes
+    - name: start and enable mongodb service
+      service:
+        name: mongod
+        state: started
+        enabled: yes
 
     # - name: Allow remote connections
     #   replace:
