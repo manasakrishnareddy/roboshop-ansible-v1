@@ -1,6 +1,4 @@
-{changed": false,
-        "msg": "All items completed",
-        "results": [
+results: [
             {
                 "ansible_loop_var": "item",
                 "changed": false,
