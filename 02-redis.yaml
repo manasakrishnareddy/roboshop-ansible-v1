@@ -5,10 +5,10 @@
     - name: enable redis 7
       command: dnf module enable redis:7 -y
 
-    # - name: install redis
-    #   package:
-    #     name: redis
-    #     state: present
+    - name: install redis
+      package:
+        name: redis
+        state: present
       
     # - name: Allow remote connections
     #   replace:
