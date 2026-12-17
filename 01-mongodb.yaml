@@ -9,7 +9,7 @@
 
     - name: test inventory message
       debug:
-        msg: "{{ app_name }}"
+        msg: "Manasa krishna"
 
     # - name: install mongodb server
     #   debug:
