@@ -7,7 +7,7 @@
         src: mongo.repo
         dest: /etc/yum.repos.d/mongodb.repo
 
-         - name: print mongodb installation message
+    - name: print mongodb message
       debug:
         msg: "{{app_name}}"
 
