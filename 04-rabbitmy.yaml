@@ -1,0 +1,33 @@
+- name: configure rabbitmq server
+  hosts: rabbitmq
+  become: yes
+  tasks:
+    - name: copy rabbitmq repo file
+      copy:
+        src: rabbitmq.repo
+        dest: /etc/yum.repos.d/rabbitmq.repo
+
+    - name: install rabbitmq server
+      dnf:
+        name: 
+         - erlang
+         - rabbitmq-server
+        state: present
+
+    - name: start and enable rabbitmq service
+      service:
+        name: rabbitmq-server
+        state: started
+        enabled: yes
+
+    - name: create rabbitmq user
+      community.rabbitmq.rabbitmq_user:
+        user: roboshop
+        password: RoboShop@1
+        vhost: /
+        configure_priv: .*
+        write_priv: .*
+        read_priv: .*
+        state: present
+
+   
