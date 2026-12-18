@@ -24,5 +24,56 @@
         system: true
         shell: /sbin/nologin
         comment: "roboshop system user"
-
     
+    - name: remove existing app directory
+      file:
+        path: /app
+        state: absent
+    
+    - name: remove catalogue.zip
+      file:
+        path: /tmp/catalogue.zip
+        state: absent
+  
+    - name: create application directory if it does not exist
+      file:
+        path: /app
+        state: directory
+    
+    - name: download catalogue application  
+      get_url:
+        url: https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/catalogue-v4.zip
+        dest: /tmp/catalogue.zip     
+
+    - name: unzip catalogue application
+      unarchive:
+        src: /tmp/catalogue.zip
+        dest: /app
+        remote_src: yes   
+
+    - name: install nodejs dependencies
+      community.general.npm:
+        path: /app
+
+    - name: copy catalogue service file
+      template:
+        src: catalogue.service.j2
+        dest: /etc/systemd/system/catalogue.service
+
+    - name: copy mongo repo file
+      copy:
+        src: mongo.repo
+        dest: /etc/yum.repos.d/mongo.repo
+
+    - name: install mongodb client
+      dnf:
+        name: mongodb-mongosh 
+        state: present
+    
+    - name: Check product loaded or not
+      command: mongosh --host "{{mongodb_host}}" --quiet --eval 'db.getSiblingDB("catalogue").products.countDocuments()'
+      register: product_count
+    
+    - name: print product_count
+      debug:
+        msg: "Number of products in catalogue: {{ product_count}}"
