@@ -89,5 +89,6 @@
     
     - name: restart catalogue service
       service:
+        name: catalogue
         state: restarted
         enabled: true
