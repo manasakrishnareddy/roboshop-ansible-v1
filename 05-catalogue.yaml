@@ -4,6 +4,7 @@
   vars:
     ansible_user: ec2-user
     ansible_password: DevOps321
+    mongodb_host: mongodb.paleminvest.online
   tasks:
     - name: disable dafault nodejs module
       command: dnf module disable nodejs -y
@@ -71,7 +72,7 @@
         state: present
     
     - name: Check product loaded or not
-      command: mongosh --host "{{mongodb_host}}" --quiet --eval 'db.getSiblingDB("catalogue").products.countDocuments()'
+      command: mongosh --host "{{ mongodb_host }}" --quiet --eval 'db.getSiblingDB("catalogue").products.countDocuments()'
       register: product_count
     
     - name: print product_count
