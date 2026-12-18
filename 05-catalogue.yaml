@@ -78,3 +78,16 @@
     - name: print product_count
       debug:
         msg: "Number of products in catalogue: {{ product_count}}"
+    
+    - name: load products in catalogue
+      shell: mongosh --host "{{ mongodb_host }}" < /app/db/master-data.js
+      when: product_count.stdout | int == 0 
+
+    - name: daemon reload
+      system_service:
+         daemon_reload: true
+    
+    - name: start catalogue service
+      service:
+        state: restarted
+        enabled: true
