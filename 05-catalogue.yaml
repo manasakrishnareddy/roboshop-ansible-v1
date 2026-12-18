@@ -84,10 +84,10 @@
       when: product_count.stdout | int == 0 
 
     - name: daemon reload
-      system_service:
+      systemd_service:
          daemon_reload: true
     
-    - name: start catalogue service
+    - name: restart catalogue service
       service:
         state: restarted
         enabled: true
