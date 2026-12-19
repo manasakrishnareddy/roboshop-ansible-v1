@@ -87,7 +87,7 @@
       systemd_service:
          daemon_reload: true
     
-    - name: restart catalogue service
+    - name: start and enable catalogue service
       service:
         name: catalogue
         state: restarted
