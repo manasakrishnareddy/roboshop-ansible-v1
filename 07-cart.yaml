@@ -4,7 +4,7 @@
   vars:
     ansible_user: ec2-user
     ansible_password: DevOps321
-    mongodb_host: redis.paleminvest.online
+    redis_host: redis.paleminvest.online
     catalogue_host: catalogue.paleminvest.online
     app_version: v4
   tasks:
