@@ -6,6 +6,7 @@
     ansible_password: DevOps321
     mongodb_host: redis.paleminvest.online
     catalogue_host: catalogue.paleminvest.online
+    app_version: v4
   tasks:
     - name: disable dafault nodejs module
       command: dnf module disable nodejs -y
@@ -44,7 +45,7 @@
     
     - name: download cart application  
       get_url:
-        url: https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/cart-v4.zip
+        url: https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/cart-{{ app_version }}.zip
         dest: /tmp/cart.zip     
 
     - name: unzip cart application
